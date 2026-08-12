@@ -1,0 +1,353 @@
+/* ==========================================================
+   Elegânce Boutique — InfoPage (page produit) styles
+   ========================================================== */
+
+.info-page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 48px;
+  max-width: 100%;
+  padding-left: 10px;
+}
+.info-page--not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  gap: 16px;
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: #a85c50;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* ---------- HEADER ---------- */
+/* grid-column: 1 / -1 force le header à occuper TOUTE la largeur
+   du grid parent (.info-page a 2 colonnes), au lieu de se retrouver
+   coincé dans la première colonne seulement. */
+.header {
+  grid-column: 1 / -1;
+  border-bottom: 1px solid #eee6dd;
+  padding: 16px 32px 0;
+}
+
+.header__top {
+  display: grid;
+  grid-template-columns: 1fr  1fr;
+  align-items: center;
+  padding-bottom: 12px;
+}
+.brand {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.brand__logo {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+}
+
+.header__actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: none;
+  border: none;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #2f3548;
+  cursor: pointer;
+}
+
+.icon-btn__label {
+  font-size: 9px;
+}
+
+.icon-btn__badge {
+  position: absolute;
+  top: -6px;
+  right: -0.5px;
+  background: #a85c50;
+  color: #fff;
+  font-size: 10px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  padding: 12px 0;
+}
+
+.nav__link {
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  color: #2f3548;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.nav__link:hover {
+  color: #a85c50;
+}
+
+/* ---------- BUTTONS ---------- */
+.btn {
+  border: none;
+  border-radius: 9px;
+  padding: 10px 20px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+.btn--outline {
+  background: transparent;
+  border: 2px solid #a85c50;
+  color: #a85c50;
+}
+
+.btn--filled {
+  background: #a85c50;
+  color: #fff;
+}
+
+.btn--lg {
+  background: #a85c5000;
+  padding: 14px 28px;
+  font-size: 13px;
+  border: 1px solid #fff !important;
+}
+
+.btn--full {
+  width: 70%;
+  height: 40px;
+}
+
+/* ---------- GALERIE ---------- */
+.info-page__gallery {
+  margin-top: 0;
+  margin-left: 0;
+  align-items: center;
+  justify-content: center;
+}
+.info-page__main-image-wrap {
+  background: #f4f4f239;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.info-page__main-image {
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  height: 70%;
+  width: 70%;
+  
+}
+
+.info-page__thumbnails {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: -400px;
+}
+
+.info-page__thumbnail {
+  width: 90px;
+  height: 110px;
+  padding: 0;
+  border: 1px solid #a85c50;
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #fff;
+}
+
+.info-page__thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.info-page__thumbnail--active {
+  border: 2px solid #a85c50;
+}
+
+/* ---------- DÉTAILS ---------- */
+.info-page__details{
+    margin:30px 30px 0 30px ;
+}
+.info-page__name {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0 0 12px;
+  color: #1a1a1a;
+  text-align: start;
+}
+
+.info-page__price {
+  font-size: 22px;
+  font-weight: 600;
+  color: #2f3548;
+  margin: 0 0 20px;
+  text-align: start;
+}
+
+.info-page__description {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #5a5a5a;
+  margin: 0 0 28px;
+  text-align: start;
+}
+
+.info-page__section {
+  margin-bottom: 28px;
+}
+
+.info-page__section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.info-page__label {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 12px;
+  color: #1a1a1a;
+  text-align: start;
+}
+
+.info-page__size-guide {
+  font-size: 13px;
+  text-decoration: underline;
+  color: #2f3548;
+}
+
+/* ---------- COULEURS ---------- */
+.info-page__colors {
+  display: flex;
+  gap: 12px;
+}
+
+.color-swatch-lg {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  border: 1px solid #ddd2c4;
+  cursor: pointer;
+  transition: box-shadow 0.15s ease;
+}
+
+.color-swatch-lg--active {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #a85c50;
+}
+
+/* ---------- TAILLES ---------- */
+.info-page__sizes {
+  display: flex;
+  gap: 10px;
+}
+
+.size-btn--lg {
+  width: 48px;
+  height: 44px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.info-page__size-error {
+  display: block;
+  font-size: 12px;
+  color: #c0392b;
+  margin-top: 8px;
+}
+
+/* ---------- QUANTITÉ ---------- */
+.quantity-selector {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #ddd2c4;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.quantity-selector__btn {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: #faf7f2;
+  color: #2f3548;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.quantity-selector__btn:hover {
+  background: #eee6dd;
+}
+
+.quantity-selector__value {
+  width: 48px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ---------- BOUTONS ACTIONS ---------- */
+.info-page__view-cart {
+  margin-top: 12px;
+  gap: 8px;
+  width: 70%;
+}
+.lucide-shopping-bag{
+  margin-right: 8px;
+  margin-bottom: -3px;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 860px) {
+  .info-page {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 20px;
+  }
+}

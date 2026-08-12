@@ -1,0 +1,147 @@
+/* ==========================================================
+   Elegânce Boutique — ConnexionPage styles
+   ========================================================== */
+
+.connexion {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  background: #ffffff;
+}
+
+/* ---------- IMAGE (côté gauche) ---------- */
+.connexion__image-wrap {
+  height: 100%;
+}
+
+.connexion__image {
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---------- FORMULAIRE (côté droit) ---------- */
+.connexion__form-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 48px;
+}
+
+.connexion__form {
+  width: 100%;
+  max-width: 350px;
+}
+
+.connexion__title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin: 50px 0 32px;
+  color: #1a1a1a;
+  text-align: center;
+}
+
+/* ---------- CHAMPS ---------- */
+/* Réutilise .field / .field__input si tu les as déjà en styles partagés.
+   Sinon, ces règles suffisent en autonome. */
+.field {
+  margin-bottom: 16px;
+}
+
+.field__input {
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid #ddd2c4;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #2f3548;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.15s ease;
+  box-sizing: border-box;
+}
+
+.field__input::placeholder {
+  color: #9a9a9a;
+}
+
+.field__input:focus {
+  border-color: #a85c50;
+}
+
+.field__input--error {
+  border-color: #c0392b;
+}
+
+.field__error {
+  display: block;
+  font-size: 12px;
+  color: #c0392b;
+  margin-top: 4px;
+}
+
+/* ---------- LIEN MOT DE PASSE OUBLIÉ ---------- */
+.connexion__forgot {
+  text-align: right;
+  margin-bottom: 20px;
+}
+
+.connexion__forgot a {
+  font-size: 13px;
+  color: #2f3548;
+  text-decoration: none;
+}
+
+.connexion__forgot a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- BOUTON ---------- */
+.connexion__submit {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 8px;
+  background: #a85c50;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.connexion__submit:hover {
+  opacity: 0.9;
+}
+
+.connexion__signup-link {
+  text-align: center;
+  font-size: 14px;
+  color: #2f3548;
+  margin-top: 20px;
+}
+
+.connexion__signup-link a {
+  color: #2f3548;
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 860px) {
+  .connexion {
+    grid-template-columns: 1fr;
+  }
+  .connexion__image-wrap {
+    display: none;
+  }
+  .connexion__form-wrap {
+    padding: 32px 24px;
+  }
+}
