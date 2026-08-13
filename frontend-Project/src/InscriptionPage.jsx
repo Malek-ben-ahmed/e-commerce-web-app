@@ -3,8 +3,9 @@ import { Calendar } from "lucide-react";
 import sideImage from "./assets/inscription_photo.jpg"; // adapte le chemin selon où tu ranges l'image
 import "./InscriptionPage.css";
 import axios from "axios";
-
+import { useNavigate } from "react-router-dom";
 export default function InscriptionPage() {
+  const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
     fullName: "",
@@ -49,8 +50,8 @@ export default function InscriptionPage() {
     );
 
     console.log(response.data);
-    alert("Inscription réussie");
-    Navigate("/");
+    alert("Inscription réussie.Maintenant, vous pouvez vous connecter.");
+    navigate("/connexion");
 
   } catch (error) {
     console.log(error);
@@ -109,6 +110,7 @@ export default function InscriptionPage() {
           <div className="field">
             <div className="field__date-wrap">
               <input
+                id="birthDate"
                 type="date"
                 value={formData.birthDate}
                 onChange={handleChange("birthDate")}
