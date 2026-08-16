@@ -28,7 +28,7 @@ export default function InscriptionPage() {
     else if (!/\S+@\S+\.\S+/.test(formData.email))
       newErrors.email = "Email invalide";
     if (!formData.phone.trim()) newErrors.phone = "Téléphone requis";
-    else if (formData.phone.length < 8 || formData.phone.length > 9)
+    else if (formData.phone.length < 8 || formData.phone.length >= 9)
       newErrors.phone = "Numéro de téléphone invalide";
     if (!formData.birthDate) newErrors.birthDate = "Date de naissance requise";
     if (formData.password.length < 6)
@@ -54,11 +54,23 @@ export default function InscriptionPage() {
     navigate("/connexion");
 
   } catch (error) {
-    console.log(error);
-    alert("Erreur lors de l'inscription");
+    if (error.response) {
+      console.log("Erreur SQL :", error.response.data);
+      if (error.response.data.message === "Cet email est déjà utilisé") {
+        alert("Cet email est déjà utilisé");
+      } else {
+        alert("Erreur lors de l'inscription");
+      }
+      console.log("Inscription :", formData);
+    } else {
+      console.log("Erreur :", error);
+      alert("Erreur lors de l'inscription");
+      console.log("Inscription :", formData);
+    }
   }
-    console.log("Inscription :", formData);
   };
+    
+
 
   return (
     <div className="inscription">

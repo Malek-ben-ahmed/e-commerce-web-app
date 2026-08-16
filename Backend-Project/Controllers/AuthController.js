@@ -11,13 +11,19 @@ const register=(req,res)=>{
     const query="INSERT INTO clients (ClientName, ClientEmail, ClientPhone, ClientDateofbirth, ClientPwd) VALUES (?, ?, ?, ?, ?)";
 
     db.query(query,[fullName,email,phone,birthDate,hashedPassword],(err,result)=>{
-        if(err){
-            console.log("Erreur SQL :", err);
-            return res.status(500).json({
-                    message: "Erreur lors de la création du compte",
-                    error: err
-                });
-        }
+        if (err) {
+    console.log("Erreur SQL :", err);
+
+    if (err.code === "ER_DUP_ENTRY") {
+        return res.status(409).json({
+            message: "Cet email est déjà utilisé"
+        });
+    }
+
+    return res.status(500).json({
+        message: "Erreur lors de la création du compte"
+    });
+}
         console.log(result);
         res.status(201).json({
             message:"Client Created "

@@ -14,6 +14,7 @@ db.connect((err) => {
         console.log("Erreur de connexion MySQL :", err);
     } else {
         console.log("Connexion MySQL réussie ✅");
+        console.log("DB state:", db.state);
     }
 });
 module.exports = db;
